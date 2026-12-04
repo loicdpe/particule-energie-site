@@ -22,6 +22,8 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Wattmètre : traquer les appareils qui consomment trop](https://particule-energie.fr/guide-pratique/wattmetre-mesurer-consommation-appareils.html)
 - [Détecteurs de fumée, de monoxyde de carbone et de fuite d'eau : lequel installer ?](https://particule-energie.fr/guide-pratique/detecteurs-fumee-monoxyde-fuite-eau.html)
 - [Déshumidificateur : lequel choisir et quand l'utiliser ?](https://particule-energie.fr/guide-pratique/deshumidificateur-choisir-utiliser.html)
+- [Fuites d'air : comment les repérer et les réduire soi-même](https://particule-energie.fr/guide-pratique/fuites-air-reperer-reduire.html)
+- [Thermomètre ou thermostat connecté : mieux piloter son chauffage](https://particule-energie.fr/guide-pratique/thermometre-thermostat-connecte-piloter-chauffage.html)
 
 ## Articles
 - [Pourquoi les fabricants changent leurs gammes de pompes à chaleur](https://particule-energie.fr/blog/pourquoi-pac-changent-de-gamme-propane-agrement.html)
