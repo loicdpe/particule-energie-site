@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrôle CEE pompe à chaleur 2027 : ce que vérifie le contrôleur</title>
+<meta name="description" content="Prime CEE et pompe à chaleur : 1 installation sur 2 contrôlée sur place en 2027, toutes en 2028. Ce que vérifie le contrôleur, l'effet de lot et les papiers à garder.">
+<meta property="og:title" content="Contrôle CEE pompe à chaleur 2027 : un contrôleur va venir chez vous">
+<meta property="og:description" content="50 % de contrôles sur site en 2027, 100 % en 2028 : ce que le contrôleur regarde et comment éviter que votre prime soit bloquée.">
+<meta property="og:url" content="https://particule-energie.fr/blog/controles-cee-pompe-a-chaleur-2027.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://particule-energie.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://particule-energie.fr/blog/controles-cee-pompe-a-chaleur-2027.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#FAFAF7;color:#1a1a1a}
+.nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:#0D1F15;border-bottom:0.5px solid rgba(255,255,255,0.07)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-txt{display:flex;flex-direction:column}
+.nav-logo-name{font-size:15px;font-weight:400;color:#5DCAA5;font-family:Georgia,serif;font-style:italic;line-height:1}
+.nav-logo-name span{color:#EF9F27;font-style:normal;font-weight:500}
+.nav-logo-slogan{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:2px}
+.nav-links{display:flex;gap:2rem;font-size:13px;color:rgba(255,255,255,0.4)}
+.nav-links a{color:inherit;text-decoration:none}
+.nav-links a:hover{color:rgba(255,255,255,0.7)}
+.nav-cta{background:#EF9F27;color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.accent-bar{height:3px;background:linear-gradient(90deg,#1D6F42,#5DCAA5,#E8700A)}
+
+.article-wrap{max-width:680px;margin:0 auto;padding:3rem 2rem 5rem}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1D6F42;text-decoration:none;margin-bottom:2rem}
+.back-link:hover{opacity:.7}
+.article-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.article-date{font-size:12px;color:#aaa}
+.article-tag-pill{font-size:11px;background:#E1F5EE;color:#085041;border-radius:4px;padding:2px 8px}
+.article-title{font-size:34px;font-weight:400;font-style:italic;color:#1a1a1a;font-family:Georgia,serif;line-height:1.2;margin-bottom:1rem}
+.article-byline{font-size:13px;color:#aaa;margin-bottom:2rem;padding-bottom:2rem;border-bottom:0.5px solid #e0ddd6}
+
+.article-body{font-size:15px;color:#333;line-height:1.8}
+.article-body p{margin-bottom:1.25rem}
+.article-body h2{font-size:20px;font-weight:500;color:#1a1a1a;font-family:Georgia,serif;font-style:italic;margin:2.5rem 0 1rem;padding-top:1rem;border-top:0.5px solid #e0ddd6}
+.article-body h3{font-size:16px;font-weight:500;color:#1D6F42;margin:1.75rem 0 .75rem}
+.article-body strong{font-weight:500;color:#1a1a1a}
+.article-body ul{margin:1rem 0 1.25rem 1.5rem}
+.article-body ul li{margin-bottom:.5rem;color:#555}
+.article-body a{color:#1D6F42;text-decoration:underline;text-underline-offset:3px}
+
+.highlight-box{background:#E1F5EE;border-left:3px solid #1D6F42;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0}
+.highlight-box p{margin:0;font-size:14px;color:#085041;line-height:1.7}
+.highlight-box strong{color:#0F6E56}
+
+.warning-box{background:#FEF3E2;border-left:3px solid #E8700A;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0}
+.warning-box p{margin:0;font-size:14px;color:#7A3A00;line-height:1.7}
+.warning-box strong{color:#5C2A00}
+
+.aides-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px}
+.aides-table th{background:#0D1F15;color:#fff;padding:10px 14px;text-align:left;font-weight:500}
+.aides-table td{padding:10px 14px;border-bottom:0.5px solid #e0ddd6;color:#333}
+.aides-table tr:nth-child(even) td{background:#F5F5F0}
+.aides-table .montant{color:#1D6F42;font-weight:500}
+
+.cta-box{background:#0D1F15;border-radius:12px;padding:2rem;margin:3rem 0;text-align:center}
+.cta-box-title{font-size:20px;font-weight:400;font-style:italic;color:#fff;font-family:Georgia,serif;margin-bottom:.5rem}
+.cta-box-title span{color:#5DCAA5;font-style:normal}
+.cta-box-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:1.25rem}
+.cta-box-btn{background:#EF9F27;color:#fff;border:none;border-radius:6px;padding:12px 28px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.cta-box-btn:hover{background:#D4880A}
+
+.article-footer{border-top:0.5px solid #e0ddd6;padding-top:1.5rem;margin-top:2rem;font-size:12px;color:#bbb;font-style:italic}
+
+footer{background:#0D1F15;padding:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer span{font-size:12px;color:rgba(255,255,255,0.2)}
+
+@media(max-width:600px){
+  .nav-links{display:none}
+  .article-title{font-size:26px}
+  .article-wrap{padding:2rem 1.25rem 4rem}
+  .aides-table{font-size:12px}
+  .aides-table th,.aides-table td{padding:8px 10px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Contrôle CEE pompe à chaleur 2027 : un contrôleur va venir chez vous",
+  "description": "Prime CEE et pompe à chaleur : 1 installation sur 2 contrôlée sur place en 2027, toutes en 2028. Ce que vérifie le contrôleur, l'effet de lot et les papiers à garder.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "fr",
+  "mainEntityOfPage": "https://particule-energie.fr/blog/controles-cee-pompe-a-chaleur-2027.html",
+  "image": "https://particule-energie.fr/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Loïc Ortiz",
+    "url": "https://particule-energie.fr/a-propos.html",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Particule Énergie"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Particule Énergie",
+    "url": "https://particule-energie.fr/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ma pompe à chaleur financée par la prime CEE sera-t-elle contrôlée chez moi ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est de plus en plus probable. Pour les pompes à chaleur air/eau et eau/eau (fiches BAR-TH-171 et BAR-TH-172), la moitié des opérations doivent être contrôlées sur place en 2027, et toutes à partir du 1er janvier 2028. Le contrôle est fait par un organisme indépendant de l'installateur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que vérifie le contrôleur sur une pompe à chaleur ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il compare le dossier à ce qui est posé : type, puissance, marque et référence de la machine par rapport à la facture ; existence et cohérence de la note de dimensionnement, y compris l'adresse du chantier ; surface chauffée, zone climatique, type de logement et efficacité déclarés ; isolation des tuyaux en zone non chauffée et absence de défaut manifeste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si le contrôle est non satisfaisant ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'opération ne peut être déposée qu'après des mesures correctives. Si, dans un lot de dossiers, la part d'opérations non satisfaisantes dépasse le seuil (12 % pour les dossiers déposés en 2027, 10 % à partir de 2028), seules les opérations satisfaisantes ou corrigées du lot peuvent être déposées : la prime des autres chantiers est retardée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Une pompe à chaleur un peu surdimensionnée peut-elle faire échouer le contrôle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le contrôleur vérifie que la machine posée est conforme à la note de dimensionnement, et que cette note s'appuie sur les déperditions du logement à la température de base. Une puissance qui ne correspond pas à la note, ou une note absente, est un écart. Le plus sûr est de demander la note à l'installateur et de vérifier qu'elle porte votre adresse et la machine posée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels documents garder pour le contrôle CEE ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le devis signé avec la référence exacte de la machine, la facture, la note de dimensionnement, l'attestation sur l'honneur signée et tout avenant écrit si la machine a changé en cours de chantier."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 82 82" fill="none" aria-hidden="true">
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.3" fill="none" opacity="0.88"/>
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.1" fill="none" opacity="0.75" transform="rotate(60 41 41)"/>
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.1" fill="none" opacity="0.7" transform="rotate(120 41 41)"/>
+      <circle cx="41" cy="41" r="3.8" fill="#5DCAA5" opacity="0.88"/>
+      <circle cx="41" cy="14" r="3.2" fill="#EF9F27" opacity="0.95"/>
+    </svg>
+    <div class="nav-logo-txt">
+      <div class="nav-logo-name">Particule <span>Énergie</span></div>
+      <div class="nav-logo-slogan">Votre énergie, notre expertise</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="/blog/">Blog</a>
+    <a href="/guide-pratique/">Guide pratique</a>
+  </div>
+  <a href="/" class="nav-cta">Estimer mon DPE</a>
+</nav>
+<div class="accent-bar"></div>
+
+<!-- ARTICLE -->
+<div class="article-wrap">
+
+  <a href="/blog/" class="back-link">
+    <i class="ti ti-arrow-left"></i> Retour au blog
+  </a>
+
+  <div class="article-meta">
+    <span class="article-date">7 décembre 2026</span>
+    <span class="article-tag-pill">CEE · Pompe à chaleur</span>
+    <span class="article-tag-pill">Contrôles</span>
+  </div>
+
+  <h1 class="article-title">Contrôle CEE pompe à chaleur 2027 : un contrôleur va venir chez vous</h1>
+
+  <p class="article-byline">Par <a href="/a-propos.html" style="color:inherit">Loïc Ortiz</a> — Particule Énergie, Grenoble · Lecture : 6 min · Informations vérifiées le 2 décembre 2026</p>
+
+  <div class="article-body">
+
+    <p><strong>Si votre pompe à chaleur est financée par la prime CEE, il y a de plus en plus de chances qu'un contrôleur vienne la voir chez vous.</strong> Pour les pompes à chaleur air/eau et eau/eau, la moitié des opérations seront contrôlées sur place en 2027, et toutes à partir de 2028. Le contrôleur compare le dossier à ce qui est posé, et un écart peut retarder la prime : la vôtre, et parfois celle d'autres chantiers.</p>
+
+    <div class="highlight-box">
+      <p><strong>En bref :</strong> (1) demandez la <strong>note de dimensionnement</strong> à l'installateur et vérifiez qu'elle porte votre adresse ; (2) vérifiez que la <strong>machine posée</strong> est celle du devis et de la facture ; (3) demandez un <strong>avenant écrit</strong> si le modèle change ; (4) gardez vos <strong>5 papiers</strong> sous la main pour le jour du contrôle.</p>
+    </div>
+
+    <h2>Ce qui change en 2027 et 2028</h2>
+
+    <p>Un arrêté du 27 juillet 2026, publié au Journal officiel du 29 juillet, a revu les règles de contrôle du dispositif CEE. Pour les pompes à chaleur, il confirme une montée en charge annoncée par le ministère dès fin 2025.</p>
+
+    <table class="aides-table">
+      <thead><tr><th>Pompes à chaleur air/eau et eau/eau</th><th>2026</th><th>2027</th><th>À partir de 2028</th></tr></thead>
+      <tbody>
+        <tr><td>Part des opérations contrôlées sur place</td><td>partielle</td><td class="montant">50 %</td><td class="montant">100 %</td></tr>
+        <tr><td>Part maximale de chantiers non conformes dans un lot</td><td>14 %</td><td class="montant">12 %</td><td class="montant">10 %</td></tr>
+      </tbody>
+    </table>
+
+    <p>Le contrôle « sur place » signifie une visite chez vous, pas un simple appel. Il est réalisé par un organisme d'inspection qui n'a ni vendu ni installé la machine. Les autres travaux financés par les CEE (isolation, rénovation globale) sont aussi contrôlés, à des taux plus faibles.</p>
+
+    <h2>L'effet de lot : une erreur peut bloquer la prime des autres</h2>
+
+    <p>Les dossiers de prime ne sont pas déposés un par un : celui qui verse la prime les regroupe par lots. Dans chaque lot, on regarde la part de chantiers contrôlés jugés « non satisfaisants ».</p>
+
+    <p>Si cette part dépasse le seuil (12 % pour les dossiers déposés en 2027, 10 % à partir de 2028), le lot ne peut plus être déposé en entier. Seules passent les opérations contrôlées et jugées satisfaisantes, et celles qui ont été corrigées. Les autres attendent.</p>
+
+    <div class="warning-box">
+      <p><strong>Concrètement :</strong> votre chantier peut être irréprochable et votre prime arriver plus tard à cause d'un autre dossier du même lot. C'est pour ça que les installateurs sérieux soignent chaque dossier, et que vous avez intérêt à vérifier le vôtre.</p>
+    </div>
+
+    <h2>Ce que vérifie le contrôleur sur une pompe à chaleur</h2>
+
+    <p>Il compare trois choses : ce qui est écrit dans le dossier, ce qui est posé chez vous, et la note de dimensionnement.</p>
+
+    <ul>
+      <li><strong>La machine.</strong> Le type, la puissance, la marque et la référence doivent correspondre à la facture. Une référence changée en cours de chantier sans papier est un écart.</li>
+      <li><strong>La note de dimensionnement.</strong> Elle calcule les déperditions du logement à la température de base et en déduit la puissance nécessaire. La machine posée doit être conforme à cette note, et l'adresse de la note doit être celle du chantier.</li>
+      <li><strong>Les déclarations.</strong> Surface chauffée, zone climatique, type de logement et efficacité saisonnière de la machine.</li>
+      <li><strong>La qualité de pose visible.</strong> Les tuyaux isolés dans les zones non chauffées, et l'absence de défaut manifeste.</li>
+    </ul>
+
+    <p>D'après la CAPEB, deux non-conformités reviennent souvent : des réseaux non calorifugés et une note de dimensionnement incomplète ou introuvable le jour du contrôle.</p>
+
+    <h2>Un exemple : le surdimensionnement « par prudence »</h2>
+
+    <p>Par exemple, une maison de 130 m² près de Grenoble. Le devis propose une pompe à chaleur de 14 kW ; le calcul des déperditions donne un besoin d'environ 11 kW à −10 °C. Choisir plus gros « pour être tranquille » n'a rien d'une fraude. Mais au contrôle, ce qui compte, c'est que la machine posée corresponde à une note de dimensionnement qui la justifie. Pour comprendre d'où vient ce chiffre, lisez <a href="/blog/pac-puissance-maison-isere.html">quelle puissance de pompe à chaleur pour une maison en Isère</a>.</p>
+
+    <h2>Les 5 papiers à garder pour le jour du contrôle</h2>
+
+    <ol style="margin:1rem 0 1.25rem 1.5rem">
+      <li style="margin-bottom:.5rem;color:#555"><strong>Le devis signé</strong>, avec la référence exacte de la machine (unité extérieure comprise).</li>
+      <li style="margin-bottom:.5rem;color:#555"><strong>La facture.</strong></li>
+      <li style="margin-bottom:.5rem;color:#555"><strong>La note de dimensionnement</strong>, à votre adresse.</li>
+      <li style="margin-bottom:.5rem;color:#555"><strong>L'attestation sur l'honneur</strong> signée.</li>
+      <li style="margin-bottom:.5rem;color:#555"><strong>Tout avenant écrit</strong> si le modèle a changé : voir <a href="/blog/pac-changement-de-gamme-dossier-aides.html">PAC en fin de série ou en rupture</a>.</li>
+    </ol>
+
+    <p>Et avant de signer, les trois vérifications de base restent valables : offre de prime acceptée d'abord, modèle agréé, catégorie de revenus écrite. Tout est détaillé dans notre article <a href="/blog/prime-cee-pompe-a-chaleur-2026.html">prime CEE pompe à chaleur 2026</a>.</p>
+
+    <div class="cta-box">
+      <div class="cta-box-title">Votre devis passera-t-il <span>le contrôle ?</span></div>
+      <p class="cta-box-sub">Calcul réel des déperditions de votre logement, puissance nécessaire à la température de base de votre secteur, et une note claire. 299 € TTC.</p>
+      <a href="mailto:contact@particule-energie.fr?subject=Validation%20de%20devis%20PAC" class="cta-box-btn">Faire valider mon devis</a>
+      <a href="/#rappel" class="cta-box-btn" style="background:transparent;border:1px solid #5DCAA5;color:#5DCAA5;margin-left:.5rem">Prendre rendez-vous</a>
+      <p class="cta-box-sub" style="margin:1rem 0 0">Une question ? Appelez-moi au <a href="tel:+33632870522" style="color:#5DCAA5">06 32 87 05 22</a>, ou découvrez l'<a href="/proprietaires.html" style="color:#5DCAA5">étude énergétique dès 400 € TTC</a>.</p>
+    </div>
+
+    <h2>Questions fréquentes</h2>
+    <details style="border-bottom:0.5px solid #e0ddd6;padding:1rem 0"><summary style="cursor:pointer;font-weight:500;color:#1a1a1a;line-height:1.5">Ma pompe à chaleur financée par la prime CEE sera-t-elle contrôlée chez moi ?</summary><p style="margin:.75rem 0 0">C'est de plus en plus probable. Pour les pompes à chaleur air/eau et eau/eau (fiches BAR-TH-171 et BAR-TH-172), la moitié des opérations doivent être contrôlées sur place en 2027, et toutes à partir du 1er janvier 2028. Le contrôle est fait par un organisme indépendant de l'installateur.</p></details>
+    <details style="border-bottom:0.5px solid #e0ddd6;padding:1rem 0"><summary style="cursor:pointer;font-weight:500;color:#1a1a1a;line-height:1.5">Que vérifie le contrôleur sur une pompe à chaleur ?</summary><p style="margin:.75rem 0 0">Il compare le dossier à ce qui est posé : type, puissance, marque et référence de la machine par rapport à la facture ; existence et cohérence de la note de dimensionnement, y compris l'adresse du chantier ; surface chauffée, zone climatique, type de logement et efficacité déclarés ; isolation des tuyaux en zone non chauffée et absence de défaut manifeste.</p></details>
+    <details style="border-bottom:0.5px solid #e0ddd6;padding:1rem 0"><summary style="cursor:pointer;font-weight:500;color:#1a1a1a;line-height:1.5">Que se passe-t-il si le contrôle est non satisfaisant ?</summary><p style="margin:.75rem 0 0">L'opération ne peut être déposée qu'après des mesures correctives. Si, dans un lot de dossiers, la part d'opérations non satisfaisantes dépasse le seuil (12 % pour les dossiers déposés en 2027, 10 % à partir de 2028), seules les opérations satisfaisantes ou corrigées du lot peuvent être déposées : la prime des autres chantiers est retardée.</p></details>
+    <details style="border-bottom:0.5px solid #e0ddd6;padding:1rem 0"><summary style="cursor:pointer;font-weight:500;color:#1a1a1a;line-height:1.5">Une pompe à chaleur un peu surdimensionnée peut-elle faire échouer le contrôle ?</summary><p style="margin:.75rem 0 0">Le contrôleur vérifie que la machine posée est conforme à la note de dimensionnement, et que cette note s'appuie sur les déperditions du logement à la température de base. Une puissance qui ne correspond pas à la note, ou une note absente, est un écart. Le plus sûr est de demander la note à l'installateur et de vérifier qu'elle porte votre adresse et la machine posée.</p></details>
+    <details style="border-bottom:0.5px solid #e0ddd6;padding:1rem 0"><summary style="cursor:pointer;font-weight:500;color:#1a1a1a;line-height:1.5">Quels documents garder pour le contrôle CEE ?</summary><p style="margin:.75rem 0 0">Le devis signé avec la référence exacte de la machine, la facture, la note de dimensionnement, l'attestation sur l'honneur signée et tout avenant écrit si la machine a changé en cours de chantier.</p></details>
+
+  </div>
+
+  <nav class="lire-aussi" aria-label="À lire aussi" style="margin:2.5rem 0 1.5rem;padding:1.25rem 1.5rem;background:#F2EFE6;border-radius:10px"><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:.5rem">À lire aussi</div><ul style="list-style:none;padding:0;margin:0;font-size:15px;line-height:1.5"><li style="margin:.4rem 0"><a href="/blog/prime-cee-pompe-a-chaleur-2026.html" style="color:#1D6F42">Prime CEE pompe à chaleur 2026 : montant, conditions et pièges à éviter</a></li><li style="margin:.4rem 0"><a href="/blog/pac-puissance-maison-isere.html" style="color:#1D6F42">Quelle puissance de pompe à chaleur pour une maison en Isère ?</a></li><li style="margin:.4rem 0"><a href="/blog/pac-agreees-outil.html" style="color:#1D6F42">Cette pompe à chaleur est-elle agréée ?</a></li><li style="margin:.4rem 0"><a href="/blog/choisir-installateur-rge-isere.html" style="color:#1D6F42">Comment choisir un installateur RGE pour une pompe à chaleur ou une isolation en Isère ?</a></li><li style="margin:.4rem 0"><a href="/blog/" style="color:#1D6F42">Tous les articles</a></li></ul></nav>
+
+  <div class="article-footer">
+    Article rédigé par Loïc Ortiz, fondateur de Particule Énergie (Grenoble), le 7 décembre 2026 sur la base des textes en vigueur au 2 décembre 2026. Particule Énergie ne pose pas de pompe à chaleur et ne verse pas de prime : nous vérifions le dimensionnement et le devis. Article d'information, qui ne remplace ni le référentiel de contrôle officiel ni une étude personnalisée. Références : arrêté du 28 septembre 2021 relatif aux contrôles CEE, modifié par l'arrêté du 27 juillet 2026 (NOR ECOR2620284A, JO du 29 juillet 2026) ; fiches CEE BAR-TH-171 et BAR-TH-172 et leur référentiel de contrôle.
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Particule Énergie — Grenoble · Isère</span>
+  <div style="display:flex;gap:1.5rem">
+    <a href="/mentions-legales.html" style="font-size:12px;color:rgba(255,255,255,0.2);text-decoration:none">Mentions légales</a>
+    <a href="/politique-confidentialite.html" style="font-size:12px;color:rgba(255,255,255,0.2);text-decoration:none">RGPD</a>
+    <span style="font-size:12px;color:rgba(255,255,255,0.2)">particule-energie.fr</span>
+  </div>
+</footer>
+
+</body>
+</html>
