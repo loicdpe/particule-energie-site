@@ -2,6 +2,7 @@
 # Le "!" force la priorite de cette regle sur la reecriture automatique de Netlify
 /proprietaires                       /proprietaires.html                   301!
 /installateurs-rge                   /installateurs-rge.html               301!
+/trouver-installateur-pac-isere      /trouver-installateur-pac-isere.html   301!
 /carnet-information-logement         /carnet-information-logement.html     301!
 /mentions-legales                    /mentions-legales.html                301!
 /politique-confidentialite           /politique-confidentialite.html       301!
