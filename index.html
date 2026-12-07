@@ -106,6 +106,11 @@ input:focus,select:focus{border-color:#5DCAA5;box-shadow:0 0 0 3px rgba(93,202,1
 .btn-primary{background:#EF9F27;color:#fff;border:none;border-radius:6px;padding:13px 28px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn-primary:hover{background:#D4880A}
 .btn-ghost{font-size:13px;color:#5DCAA5;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:none}
+.hero-assure{font-size:12px;color:rgba(255,255,255,.7);letter-spacing:.02em}
+.hero-second{display:block;max-width:440px;margin:2rem auto 0;text-decoration:none;text-align:center;background:rgba(255,255,255,.07);border:0.5px solid rgba(93,202,165,.45);border-radius:10px;padding:1rem 1.2rem;color:rgba(255,255,255,.75);font-size:12.5px;line-height:1.5}
+.hero-second:hover{background:rgba(255,255,255,.12)}
+.hero-second strong{display:block;font-weight:400;font-family:Georgia,serif;font-size:17px;color:#fff;margin-bottom:.25rem}
+.hero-second span{color:#5DCAA5}
 .hero-note{margin-top:1.5rem;font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:.04em}
 /* NUMBERS */
 .numbers{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:0.5px solid #e0ddd6;background:#FAFAF7}
@@ -391,8 +396,7 @@ input:focus,select:focus{border-color:#5DCAA5;box-shadow:0 0 0 3px rgba(93,202,1
       <circle cx="41" cy="41" r="3.8" fill="#5DCAA5"/>
       <circle cx="41" cy="14" r="3.2" fill="#EF9F27"/>
     </svg>
-    <a href="/trouver-installateur-pac-isere.html" class="hero-pro">🔧 Un projet de pompe à chaleur ? Trouvez un installateur RGE en Isère →</a>
-    <div class="hero-eyebrow">Étude énergétique — Grenoble · Isère · Rhône-Alpes</div>
+    <div class="hero-eyebrow">Conseil en rénovation énergétique — Grenoble · Isère · Rhône-Alpes</div>
     <svg class="hero-logo" width="100" height="100" viewBox="0 0 82 82" fill="none" aria-hidden="true">
       <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.3" fill="none" opacity="0.88"/>
       <ellipse cx="41" cy="41" rx="27.4" ry="10.9" stroke="#5DCAA5" stroke-width="0.35" fill="none" opacity="0.22"/>
@@ -407,13 +411,18 @@ input:focus,select:focus{border-color:#5DCAA5;box-shadow:0 0 0 3px rgba(93,202,1
       <circle cx="40" cy="13" r="1.2" fill="#FAC775" opacity="0.55"/>
       <line x1="41" y1="17.2" x2="41" y2="37.2" stroke="#5DCAA5" stroke-width="0.4" opacity="0.2" stroke-dasharray="1 3"/>
     </svg>
-    <h1 class="hero-title">Votre étude énergétique,<br>réalisée par un <span>expert en rénovation énergétique</span> à Grenoble.</h1>
+    <h1 class="hero-title">Réduisez vos factures de chauffage à Grenoble, <span>sans chercher d'artisan au hasard.</span></h1>
     <div class="hero-slogan">Votre énergie, notre expertise</div>
-    <p class="hero-sub">Étude énergétique de conseil dès 400 € TTC — rapport détaillé en 5 jours ouvrés, avec le chiffrage des aides mobilisables.</p>
-    <div class="hero-actions">
-      <a href="#rappel" class="btn-primary">Être rappelé ou prendre rendez-vous</a>
-      <button class="btn-ghost" onclick="document.getElementById('simulateur').scrollIntoView({behavior:'smooth'})">Ou estimer mon DPE gratuitement</button>
+    <p class="hero-sub" style="max-width:520px">Je cadre votre besoin, j'estime vos aides et je vous mets en relation avec un seul installateur RGE local, qualifié pour votre projet.</p>
+    <div class="hero-actions" style="flex-direction:column;gap:.8rem">
+      <a href="/trouver-installateur-pac-isere.html" class="btn-primary">Faire encadrer mon projet gratuitement →</a>
+      <div class="hero-assure">Vos coordonnées ne sont transmises qu'à un seul installateur, jamais revendues.</div>
     </div>
+    <a href="#prestations" class="hero-second">
+      <strong>J'ai un projet et je veux comprendre mon logement</strong>
+      <span>Étude énergétique de conseil · Validation de devis PAC →</span>
+    </a>
+    <div style="margin-top:1rem"><button class="btn-ghost" onclick="document.getElementById('simulateur').scrollIntoView({behavior:'smooth'})">Ou estimer mon DPE gratuitement</button></div>
     <div class="hero-note">Zone H1 — Isère, Savoie, Drôme</div>
   </section>
   <!-- CHIFFRES -->
