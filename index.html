@@ -97,6 +97,19 @@ input:focus,select:focus{border-color:#5DCAA5;box-shadow:0 0 0 3px rgba(93,202,1
   .tel-ico{display:inline;font-size:18px}
   .nav-cta{padding:8px 12px}
 }
+/* Bandeau étroit : les liens passent sur une 2e ligne, le bouton reste entier */
+@media(max-width:1180px){
+  .nav{flex-wrap:wrap;row-gap:2px}
+  .nav-links{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+  .nav-links a{padding:6px}
+  .nav-right{flex-shrink:0;margin-left:auto}
+}
+@media(max-width:480px){.nav-logo-slogan{display:none}}
+@media(max-width:420px){
+  .nav-right{gap:2px}
+  .nav-tel{padding:12px 6px}
+  .nav-cta{padding:8px 10px;font-size:12px}
+}
 /* HERO */
 .hero{background:radial-gradient(ellipse 55% 75% at 50% 52%,rgba(13,31,21,.90) 0%,rgba(13,31,21,.78) 55%,rgba(13,31,21,.38) 100%),url('/img/hero-1280.webp') center 62%/cover no-repeat,#0D1F15;padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
 @media(max-width:700px){.hero{background:radial-gradient(ellipse 55% 75% at 50% 52%,rgba(13,31,21,.90) 0%,rgba(13,31,21,.78) 55%,rgba(13,31,21,.38) 100%),url('/img/hero-768.webp') center 62%/cover no-repeat,#0D1F15}}
