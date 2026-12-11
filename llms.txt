@@ -25,6 +25,7 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Déshumidificateur : lequel choisir et quand l'utiliser ?](https://particule-energie.fr/guide-pratique/deshumidificateur-choisir-utiliser.html)
 - [Fuites d'air : comment les repérer et les réduire soi-même](https://particule-energie.fr/guide-pratique/fuites-air-reperer-reduire.html)
 - [Thermomètre ou thermostat connecté : mieux piloter son chauffage](https://particule-energie.fr/guide-pratique/thermometre-thermostat-connecte-piloter-chauffage.html)
+- [Domotique et suivi à distance de sa consommation : par où commencer ?](https://particule-energie.fr/guide-pratique/domotique-suivi-consommation-distance.html)
 
 ## Articles
 - [Contrôle CEE pompe à chaleur 2027 : un contrôleur va venir chez vous](https://particule-energie.fr/blog/controles-cee-pompe-a-chaleur-2027.html)
