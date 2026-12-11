@@ -16,6 +16,7 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Simulateur d'aides MaPrimeRénov' et CEE](https://particule-energie.fr/outils/simulateur-aides.html): estimation indicative des aides
 - [Simulateur CEE entreprises](https://particule-energie.fr/outils/simulateur-cee-entreprises.html): estimer la prime CEE d'une entreprise
 - [Carnet d'Information du Logement (CIL)](https://particule-energie.fr/carnet-information-logement.html): présentation du carnet numérique du logement
+- [Vidéos YouTube](https://particule-energie.fr/videos.html): les vidéos de la chaîne Particule Énergie (devis de pompe à chaleur, réglages du chauffage), avec résumés et chapitres
 
 ## Guide pratique
 - [Guide pratique : mesurer, comprendre et améliorer le confort de son logement](https://particule-energie.fr/guide-pratique/): humidité, consommation, courants d'air
