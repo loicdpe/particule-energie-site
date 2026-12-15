@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Loi d&#x27;eau de la pompe à chaleur : comprendre et régler la courbe de chauffe</title>
+<meta name="description" content="Qu&#x27;est-ce que la loi d&#x27;eau d&#x27;une PAC air/eau, pourquoi elle pèse sur la facture, les erreurs fréquentes et ce que vous pouvez vérifier vous-même avant d&#x27;appeler l&#x27;installateur.">
+<meta property="og:title" content="Loi d&#x27;eau de la pompe à chaleur : comprendre et régler la courbe de chauffe">
+<meta property="og:description" content="Qu&#x27;est-ce que la loi d&#x27;eau d&#x27;une PAC air/eau, pourquoi elle pèse sur la facture, les erreurs fréquentes et ce que vous pouvez vérifier vous-même avant d&#x27;appeler l&#x27;installateur.">
+<meta property="og:url" content="https://particule-energie.fr/guide-pratique/regler-loi-d-eau-pompe-a-chaleur.html">
+<link rel="canonical" href="https://particule-energie.fr/guide-pratique/regler-loi-d-eau-pompe-a-chaleur.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#FAFAF7;color:#1a1a1a}
+.nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:#0D1F15;border-bottom:0.5px solid rgba(255,255,255,0.07)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-txt{display:flex;flex-direction:column}
+.nav-logo-name{font-size:15px;font-weight:400;color:#5DCAA5;font-family:Georgia,serif;font-style:italic;line-height:1}
+.nav-logo-name span{color:#EF9F27;font-style:normal;font-weight:500}
+.nav-logo-slogan{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:2px}
+.nav-links{display:flex;gap:2rem;font-size:13px;color:rgba(255,255,255,0.4)}
+.nav-links a{color:inherit;text-decoration:none}
+.nav-links a:hover{color:rgba(255,255,255,0.7)}
+.nav-cta{background:#EF9F27;color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.accent-bar{height:3px;background:linear-gradient(90deg,#1D6F42,#5DCAA5,#E8700A)}
+
+.article-wrap{max-width:680px;margin:0 auto;padding:3rem 2rem 5rem}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1D6F42;text-decoration:none;margin-bottom:2rem}
+.back-link:hover{opacity:.7}
+.article-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.article-date{font-size:12px;color:#aaa}
+.article-tag-pill{font-size:11px;background:#E1F5EE;color:#085041;border-radius:4px;padding:2px 8px}
+.article-title{font-size:34px;font-weight:400;font-style:italic;color:#1a1a1a;font-family:Georgia,serif;line-height:1.2;margin-bottom:1rem}
+.article-byline{font-size:13px;color:#aaa;margin-bottom:2rem;padding-bottom:2rem;border-bottom:0.5px solid #e0ddd6}
+
+.article-body{font-size:15px;color:#333;line-height:1.8}
+.article-body p{margin-bottom:1.25rem}
+.article-body h2{font-size:20px;font-weight:500;color:#1a1a1a;font-family:Georgia,serif;font-style:italic;margin:2.5rem 0 1rem;padding-top:1rem;border-top:0.5px solid #e0ddd6}
+.article-body h3{font-size:16px;font-weight:500;color:#1D6F42;margin:1.75rem 0 .75rem}
+.article-body strong{font-weight:500;color:#1a1a1a}
+.article-body ul{margin:1rem 0 1.25rem 1.5rem}
+.article-body ul li{margin-bottom:.5rem;color:#555}
+.article-body a{color:#1D6F42;text-decoration:underline;text-underline-offset:3px}
+
+.highlight-box{background:#E1F5EE;border-left:3px solid #1D6F42;border-radius:0 8px 8px 0;padding:1.25rem 1.5rem;margin:2rem 0}
+.highlight-box p{margin:0;font-size:14px;color:#085041;line-height:1.7}
+.highlight-box strong{color:#0F6E56}
+
+.aides-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px}.aides-table th{background:#0D1F15;color:#fff;padding:10px 14px;text-align:left;font-weight:500}.aides-table td{padding:10px 14px;border-bottom:0.5px solid #e0ddd6;color:#333}.aides-table tr:nth-child(even) td{background:#F5F5F0}@media(max-width:600px){.aides-table{font-size:12px}.aides-table th,.aides-table td{padding:8px 10px}}
+.cta-box{background:#0D1F15;border-radius:12px;padding:2rem;margin:3rem 0;text-align:center}
+.cta-box-title{font-size:20px;font-weight:400;font-style:italic;color:#fff;font-family:Georgia,serif;margin-bottom:.5rem}
+.cta-box-title span{color:#5DCAA5;font-style:normal}
+.cta-box-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:1.25rem}
+.cta-box-btn{background:#EF9F27;color:#fff;border:none;border-radius:6px;padding:12px 28px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.cta-box-btn:hover{background:#D4880A}
+
+.article-footer{border-top:0.5px solid #e0ddd6;padding-top:1.5rem;margin-top:2rem;font-size:12px;color:#bbb;font-style:italic}
+
+.footer{background:#0A0A0A;padding:2rem;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid rgba(255,255,255,0.06)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2)}
+.footer-links{display:flex;gap:1.5rem;font-size:12px;color:rgba(255,255,255,0.25)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Loi d'eau de la pompe à chaleur : comprendre et régler la courbe de chauffe",
+ "description": "Qu'est-ce que la loi d'eau d'une PAC air/eau, pourquoi elle pèse sur la facture, les erreurs fréquentes et ce que vous pouvez vérifier vous-même avant d'appeler l'installateur.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "fr",
+ "mainEntityOfPage": "https://particule-energie.fr/guide-pratique/regler-loi-d-eau-pompe-a-chaleur.html",
+ "image": "https://particule-energie.fr/og-image.png",
+ "author": {
+  "@type": "Person",
+  "name": "Loïc Ortiz",
+  "url": "https://particule-energie.fr/a-propos.html",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "Particule Énergie"
+  }
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Particule Énergie",
+  "url": "https://particule-energie.fr/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "C'est quoi la loi d'eau d'une pompe à chaleur ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "C'est la courbe qui fixe la température de l'eau de chauffage selon la température extérieure : plus il fait froid dehors, plus l'eau est chaude. On l'appelle aussi courbe de chauffe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Une loi d'eau trop haute fait-elle consommer plus ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Plus l'eau est chaude, moins la pompe à chaleur est efficace, donc une courbe trop haute augmente la consommation sans gain de confort."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puis-je régler moi-même la loi d'eau ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ce réglage relève normalement de l'installateur à la mise en service. Vous pouvez vérifier qu'elle est active, contrôler la sonde extérieure et noter les réglages, mais les valeurs avancées sont à confier à un professionnel."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quelle pente de loi d'eau choisir ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il n'existe pas de valeur universelle : elle dépend de la maison, des émetteurs (radiateurs ou plancher) et du modèle. Référez-vous à la notice et à votre installateur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Combien de temps attendre après un changement de réglage ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Plusieurs jours, car le logement réagit lentement. Changez un seul paramètre à la fois pour comprendre l'effet."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 82 82" fill="none">
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.3" fill="none" opacity="0.88"/>
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.1" fill="none" opacity="0.75" transform="rotate(60 41 41)"/>
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.1" fill="none" opacity="0.7" transform="rotate(120 41 41)"/>
+      <circle cx="41" cy="41" r="3.8" fill="#5DCAA5" opacity="0.88"/>
+      <circle cx="41" cy="14" r="3.2" fill="#EF9F27" opacity="0.95"/>
+    </svg>
+    <div class="nav-logo-txt">
+      <div class="nav-logo-name">Particule <span>Énergie</span></div>
+      <div class="nav-logo-slogan">Votre énergie, notre expertise</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="/blog/">Actualités</a>
+    <a href="/guide-pratique/">Guide pratique</a>
+    <a href="/videos.html">Vidéos</a>
+  </div>
+  <a href="/" class="nav-cta">Estimer mon DPE</a>
+</nav>
+<div class="accent-bar"></div>
+
+<div class="article-wrap">
+  <a href="/guide-pratique/" class="back-link"><i class="ti ti-arrow-left"></i> Guide pratique</a>
+  <div class="article-meta">
+    <span class="article-date">15 décembre 2026</span>
+    <span class="article-tag-pill">Guide pratique</span>
+    <span class="article-tag-pill">Pompe à chaleur</span>
+    
+  </div>
+  <h1 class="article-title">Loi d&#x27;eau de la pompe à chaleur : comprendre et régler la courbe de chauffe</h1>
+  <div class="article-byline">Publié par <strong style="color:#555">Loïc Ortiz</strong> · Particule Énergie — Grenoble · 5 min de lecture</div>
+  <div class="article-body">
+
+    <p>La loi d'eau, aussi appelée courbe de chauffe, est le réglage qui décide à quelle température la pompe à chaleur chauffe l'eau de votre circuit selon le froid extérieur. Elle pèse à la fois sur le confort et sur la consommation d'électricité.</p>
+
+    <h2>Comment ça fonctionne</h2>
+    <p>Une sonde placée à l'extérieur mesure la température de l'air. Plus il fait froid dehors, plus la PAC envoie une eau chaude dans les radiateurs ou le plancher chauffant pour compenser les déperditions ; plus il fait doux, plus elle réduit cette température. La relation entre les deux est la courbe de chauffe.</p>
+    <p>Cette courbe se définit en général par deux réglages : la <strong>pente</strong> (de combien la température d'eau monte quand l'extérieur baisse) et un <strong>décalage</strong> (ou point de base) qui translate toute la courbe vers le haut ou le bas. Les noms et les plages varient selon les marques et les modèles.</p>
+
+    <h2>Pourquoi c'est important pour la facture</h2>
+    <p>Plus l'eau est chaude, moins la PAC est efficace. D'après l'ADEME, relayée par Selectra, 10 % de performance en plus ou en moins représentent environ 500 kWh, soit de l'ordre de 100 € d'électricité par saison de chauffe. Lors d'une précédente campagne de mesure, la moitié des logements avaient une loi d'eau à revoir. Ces chiffres sont des ordres de grandeur : votre cas dépend de votre logement.</p>
+
+    <h2>Les erreurs les plus fréquentes</h2>
+    <ul>
+      <li><strong>Loi d'eau désactivée</strong> : la PAC vise alors une température fixe, souvent trop élevée.</li>
+      <li><strong>Courbe réglée trop haut</strong> : on « sécurise » le confort au prix de la consommation.</li>
+      <li><strong>Thermostat d'ambiance mal paramétré</strong> : il peut contrarier la régulation et provoquer des arrêts-redémarrages.</li>
+      <li><strong>Sonde extérieure au soleil ou près d'un mur chaud</strong> : elle mesure une température faussée.</li>
+    </ul>
+
+    <h2>Qui règle, et jusqu'où aller soi-même ?</h2>
+    <p>Le réglage de la loi d'eau se fait normalement à la mise en service par l'installateur. Les fournisseurs et plateformes de conseil sont d'ailleurs unanimes pour dire que ce réglage relève du professionnel qualifié. Voici ce qui reste raisonnable de votre côté :</p>
+    <ul>
+      <li>vérifier que la loi d'eau est bien active dans les paramètres (sans modifier les valeurs avancées) ;</li>
+      <li>vérifier la position de la sonde extérieure ;</li>
+      <li>noter les réglages actuels (photo de l'écran) avant toute modification ;</li>
+      <li>si vous modifiez un réglage prévu pour l'utilisateur, ne changer qu'un paramètre à la fois et attendre plusieurs jours pour juger, car le bâtiment réagit lentement.</li>
+    </ul>
+    <div class="warning-box"><strong>Pas de valeurs « magiques » ici :</strong> la bonne pente dépend de la maison, des émetteurs et du modèle. Nous ne donnons volontairement pas de valeur par marque : consultez la notice de votre appareil ou demandez à votre installateur.</div>
+
+    <h2>Retrouver votre notice selon la marque</h2>
+    <p>Les menus et les termes diffèrent d'un fabricant à l'autre (Atlantic, Daikin, Hitachi, Mitsubishi Electric Ecodan, Samsung, LG, Panasonic, etc.). La démarche reste la même : repérer dans la notice la rubrique « courbe de chauffe », « loi d'eau » ou « pente », noter les valeurs d'origine, puis voir avec le professionnel ce qui est adapté à votre installation. Si vous ne retrouvez pas la notice, le numéro de modèle sur l'unité permet de la télécharger sur le site du fabricant.</p>
+
+    <h2>Quand la loi d'eau ne suffit pas</h2>
+    <p>Si la maison reste froide même avec une courbe haute, le problème n'est plus un réglage : puissance insuffisante, émetteurs trop petits ou déperditions importantes. Voir notre guide <a href="/guide-pratique/pac-ne-chauffe-pas-ou-consomme-trop.html">pompe à chaleur qui ne chauffe pas ou consomme trop</a>.</p>
+
+<h2>Questions fréquentes</h2>
+<h3>C&#x27;est quoi la loi d&#x27;eau d&#x27;une pompe à chaleur ?</h3>
+<p>C&#x27;est la courbe qui fixe la température de l&#x27;eau de chauffage selon la température extérieure : plus il fait froid dehors, plus l&#x27;eau est chaude. On l&#x27;appelle aussi courbe de chauffe.</p>
+<h3>Une loi d&#x27;eau trop haute fait-elle consommer plus ?</h3>
+<p>Oui. Plus l&#x27;eau est chaude, moins la pompe à chaleur est efficace, donc une courbe trop haute augmente la consommation sans gain de confort.</p>
+<h3>Puis-je régler moi-même la loi d&#x27;eau ?</h3>
+<p>Ce réglage relève normalement de l&#x27;installateur à la mise en service. Vous pouvez vérifier qu&#x27;elle est active, contrôler la sonde extérieure et noter les réglages, mais les valeurs avancées sont à confier à un professionnel.</p>
+<h3>Quelle pente de loi d&#x27;eau choisir ?</h3>
+<p>Il n&#x27;existe pas de valeur universelle : elle dépend de la maison, des émetteurs (radiateurs ou plancher) et du modèle. Référez-vous à la notice et à votre installateur.</p>
+<h3>Combien de temps attendre après un changement de réglage ?</h3>
+<p>Plusieurs jours, car le logement réagit lentement. Changez un seul paramètre à la fois pour comprendre l&#x27;effet.</p>
+
+    <div class="cta-box">
+      <div class="cta-box-title">Un réglage à <span>faire contrôler</span> ?</div>
+      <div class="cta-box-sub">Courbe de chauffe, sonde, thermostat : vérifions la cohérence de votre installation</div>
+      <a href="tel:+33632870522" class="cta-box-btn">Appeler Loïc — 06 32 87 05 22</a>
+    </div>
+
+    <nav class="lire-aussi" aria-label="À lire aussi" style="margin:2.5rem 0 1.5rem;padding:1.25rem 1.5rem;background:#F2EFE6;border-radius:10px"><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:.5rem">À lire aussi</div><ul style="list-style:none;padding:0;margin:0;font-size:15px;line-height:1.5"><li style="margin:.4rem 0"><a href="/guide-pratique/pac-ne-chauffe-pas-ou-consomme-trop.html" style="color:#1D6F42">Ma PAC ne chauffe pas assez ou consomme trop</a></li><li style="margin:.4rem 0"><a href="/blog/pac-puissance-maison-isere.html" style="color:#1D6F42">Quelle puissance de PAC pour une maison en Isère</a></li><li style="margin:.4rem 0"><a href="/guide-pratique/thermometre-thermostat-connecte-piloter-chauffage.html" style="color:#1D6F42">Thermomètre et thermostat connecté</a></li></ul></nav>
+
+    <div class="article-footer">
+      Sources : ADEME (via Selectra, Hellio, Thermor) sur la loi d'eau et la courbe de chauffe ; notices des fabricants pour les réglages propres à chaque modèle.<br>
+      Particule Énergie — Cabinet d'étude énergétique basé à Grenoble, intervenant sur l'Isère, la Savoie, la Haute-Savoie et la Drôme.
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div style="display:flex;align-items:center;gap:10px">
+    <svg width="20" height="20" viewBox="0 0 82 82" fill="none">
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1.2" fill="none" opacity="0.7"/>
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1" fill="none" opacity="0.55" transform="rotate(60 41 41)"/>
+      <ellipse cx="41" cy="41" rx="27" ry="10.5" stroke="#5DCAA5" stroke-width="1" fill="none" opacity="0.5" transform="rotate(120 41 41)"/>
+      <circle cx="41" cy="41" r="3.5" fill="#5DCAA5" opacity="0.75"/>
+      <circle cx="41" cy="14" r="3" fill="#EF9F27" opacity="0.85"/>
+    </svg>
+    <span class="footer-copy">© 2026 Particule Énergie — Grenoble · Isère</span>
+  </div>
+  <div class="footer-links">
+    <span>Mentions légales</span>
+    <span>RGPD</span>
+    <a href="/" style="color:rgba(255,255,255,0.25);text-decoration:none">particule-energie.fr</a>
+  </div>
+</footer>
+
+</body>
+</html>
