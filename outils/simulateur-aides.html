@@ -364,7 +364,7 @@
     <!-- SIMULATION -->
     <section class="panel active" id="panel-simulation">
       <h2>Nouvelle simulation</h2>
-      <p class="subtitle">Estimation indicative MaPrimeRénov' + CEE, hors Île-de-France</p>
+      <p class="subtitle">Estimation indicative MaPrimeRénov' + CEE (barème CEE I2M ENERGY, devis signés à partir du 11/12/2026)</p>
 
       <div class="grid-2">
         <div>
@@ -397,6 +397,10 @@
                 <input type="number" id="simRevenu" placeholder="25000">
               </div>
             </div>
+            <div class="checkbox-line">
+              <input type="checkbox" id="simIdf">
+              <label for="simIdf">Logement en Île-de-France (plafonds de revenus majorés)</label>
+            </div>
 
             <div class="field">
               <label>Parcours MaPrimeRénov'</label>
@@ -416,9 +420,30 @@
                 <input type="checkbox" id="simChaudiereFossile">
                 <label for="simChaudiereFossile">Remplace une chaudière fioul / gaz / charbon</label>
               </div>
+              <div class="field" style="margin-top:10px;">
+                <label>Logement</label>
+                <div class="row-2">
+                  <select id="simLogement"><option value="mai">Maison individuelle</option><option value="apt">Appartement</option></select>
+                  <input type="number" id="simSurface" value="100" min="10" placeholder="Surface chauffée (m²)" title="Surface chauffée (m²), utilisée pour les PAC">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label>ETAS de la PAC air/eau</label>
+                  <select id="simEtas"><option value="e1">111 % à 140 %</option><option value="e2" selected>≥ 140 %</option></select>
+                </div>
+                <div class="field">
+                  <label>SCOP de la PAC air/air (maison)</label>
+                  <select id="simScop"><option value="m39">3,9 à 4,3</option><option value="m43">≥ 4,3</option></select>
+                </div>
+              </div>
+              <div class="checkbox-line">
+                <input type="checkbox" id="simMprDepose">
+                <label for="simMprDepose">Dossier MaPrimeRénov' déjà déposé (ou à déposer avant le 01/01/2027) pour cette PAC — fait perdre le nouveau bonus CEE</label>
+              </div>
               <div class="checkbox-line">
                 <input type="checkbox" id="simCoupDePouce">
-                <label for="simCoupDePouce">PAC sur liste ADEME agréée (Coup de Pouce ×5, inclus dans la prime CEE — obligatoire à partir du 01/09/2026)</label>
+                <label for="simCoupDePouce">PAC air/eau sur liste ADEME agréée (Coup de Pouce chauffage, inclus dans la prime CEE — obligatoire à partir du 01/09/2026)</label>
               </div>
             </div>
 
@@ -510,13 +535,18 @@
     <!-- BAREME -->
     <section class="panel" id="panel-bareme">
       <h2>Barèmes & paramètres</h2>
-      <p class="subtitle">Seuils et montants MaPrimeRénov' mis à jour (source Anah, janvier 2026) — CEE et Coup de Pouce recalés le 09/10/2026, restent indicatifs</p>
+      <p class="subtitle">Seuils et montants MaPrimeRénov' mis à jour (source Anah, janvier 2026) — CEE recalés sur le barème I2M ENERGY du 15/12/2026, restent indicatifs</p>
       <div class="banner">✅ Plafonds de revenus et forfaits MaPrimeRénov' à jour au 09/10/2026 (Anah, réforme du 01/09/2026 intégrée).<br>⚠️ Montants CEE fixés librement par chaque fournisseur d'énergie : ordres de grandeur à recaler sur devis réel. Le Coup de Pouce Chauffage est un coefficient ×5 appliqué à la prime CEE (il remplace la prime de base, il ne s'y ajoute pas) et se calcule au cas par cas (ETAS, surface, zone) depuis le 01/10/2025 — les valeurs PAC air/eau ci-dessous sont des estimations indicatives.</div>
 
       <div class="section-label">Plafonds de revenu fiscal de référence — hors Île-de-France, par nombre de personnes du foyer (€)</div>
       <table>
         <thead><tr><th>Catégorie</th><th>1 pers.</th><th>2 pers.</th><th>3 pers.</th><th>4 pers.</th><th>5 pers.</th><th>+/pers. suppl.</th></tr></thead>
         <tbody id="seuilsBody"></tbody>
+      </table>
+      <div class="section-label">Plafonds de revenu fiscal de référence — Île-de-France (€)</div>
+      <table>
+        <thead><tr><th>Catégorie</th><th>1 pers.</th><th>2 pers.</th><th>3 pers.</th><th>4 pers.</th><th>5 pers.</th><th>+/pers. suppl.</th></tr></thead>
+        <tbody id="seuilsIdfBody"></tbody>
       </table>
       <p class="subtitle" style="margin-top:6px;">Au-delà de la catégorie Violet (intermédiaire) : profil Rose, non éligible au parcours par geste MaPrimeRénov' (seule la rénovation d'ampleur, hors périmètre de cet outil, reste accessible).</p>
 
@@ -527,13 +557,26 @@
         <tbody id="mprBody"></tbody>
       </table>
 
-      <div class="section-label">Montants CEE indicatifs par geste et zone climatique (€, ou €/m²)</div>
+      <div class="section-label">Montants CEE par geste, profil de revenus et zone climatique — barème I2M ENERGY (€, ou €/m²)</div>
       <table>
-        <thead><tr><th class="txt">Geste</th><th>H1</th><th>H2</th><th>H3</th></tr></thead>
+        <thead><tr><th class="txt">Geste · profil</th><th>H1</th><th>H2</th><th>H3</th></tr></thead>
         <tbody id="ceeBody"></tbody>
       </table>
 
-      <div class="section-label">PAC air/eau — prime CEE par profil de revenus et zone (€, maison ≥ 90 m², ETAS ≥ 140 %)</div>
+      <div class="section-label">PAC air/eau — barème I2M ENERGY Coup de pouce (devis signés dès le 11/12/2026, €)</div>
+      <div class="banner" style="margin-bottom:10px;">Arrêté du 8 décembre 2026 (JO du 10/12/2026) : très modestes ×5 + 358 MWhc, modestes ×3 + 358 MWhc (volume plafonné à 800 MWhc), intermédiaires ×5 + 690 MWhc (nouveau), classique ×5. Conditions : remplacement d'une chaudière charbon/fioul/gaz, résidence principale, aucun dossier MaPrimeRénov' déposé avant le 01/01/2027 (sauf refus Anah). Montants indicatifs d'un délégataire, source : barème I2M ENERGY.</div>
+      <table>
+        <thead><tr><th class="txt">Zone · logement · ETAS · surface</th><th>Très modestes</th><th>Modestes</th><th>Intermédiaires</th><th>Classique</th></tr></thead>
+        <tbody id="ceePacI2mBody"></tbody>
+      </table>
+
+      <div class="section-label">PAC air/air (BAR-TH-129) — barème I2M ENERGY par surface chauffée (€)</div>
+      <table>
+        <thead><tr><th class="txt">Zone · logement · SCOP · surface</th><th>Très modestes et modestes</th><th>Classique et intermédiaires</th></tr></thead>
+        <tbody id="ceePacAirBody"></tbody>
+      </table>
+
+      <div class="section-label">PAC air/eau — ancien modèle (dossier MaPrimeRénov' déposé avant le 01/01/2027, ou hors Coup de pouce), indicatif (€, maison ≥ 90 m², ETAS ≥ 140 %)</div>
       <table>
         <thead><tr><th class="txt">Profil · cas</th><th>H1</th><th>H2</th><th>H3</th></tr></thead>
         <tbody id="ceePacBody"></tbody>
@@ -590,6 +633,7 @@ if(localStorage.getItem('pe-pro')==='1'){document.documentElement.classList.add(
 const GESTES = [
   "Isolation combles/toiture",
   "Isolation murs",
+  "Isolation plancher bas",
   "PAC air/eau",
   "PAC air/air",
   "Chaudière biomasse",
@@ -605,10 +649,17 @@ const DEFAULT_CONFIG = {
     Jaune: {1:22259, 2:32553, 3:39148, 4:45735, 5:52348, supp:6598},
     Violet:{1:31185, 2:45842, 3:55196, 4:64550, 5:73907, supp:9357}
   },
+  // Île-de-France (plafonds Anah 2026 ; le barème I2M affiche 51 594 € pour les modestes à 3 personnes, l'Anah publie 51 564 €)
+  seuilsIdf: {
+    Bleu:  {1:24031, 2:35270, 3:42357, 4:49455, 5:56580, supp:7116},
+    Jaune: {1:29253, 2:42933, 3:51564, 4:60208, 5:68877, supp:8663},
+    Violet:{1:40851, 2:60051, 3:71846, 4:84562, 5:96817, supp:12257}
+  },
   // Gestes exclus du parcours par geste MaPrimeRénov' (mais restent éligibles au CEE). Seule la PAC air/eau (et géothermique) reste aidée en par geste depuis le 01/09/2026.
   mprEligibleParGeste: {
     "Isolation combles/toiture": false, // exclu depuis 01/09/2026 (décret 2026-822) — reste éligible en rénovation d'ampleur
     "Isolation murs": false,          // exclu depuis 01/01/2026 (reste éligible en rénovation d'ampleur)
+    "Isolation plancher bas": false,  // jamais éligible au parcours par geste (rénovation d'ampleur uniquement)
     "PAC air/eau": true,
     "PAC air/air": false,             // jamais éligible au parcours par geste
     "Chaudière biomasse": false,      // exclu depuis 01/01/2026
@@ -618,22 +669,52 @@ const DEFAULT_CONFIG = {
   mpr: {
     "Isolation combles/toiture": { Bleu: 0, Jaune: 0, Violet: 0 },
     "Isolation murs":            { Bleu: 0, Jaune: 0, Violet: 0 },
+    "Isolation plancher bas":    { Bleu: 0, Jaune: 0, Violet: 0 },
     "PAC air/eau":               { Bleu: 5000, Jaune: 4000, Violet: 3000 },
     "PAC air/air":               { Bleu: 0, Jaune: 0, Violet: 0 },
     "Chaudière biomasse":        { Bleu: 0, Jaune: 0, Violet: 0 },
     "Chauffe-eau thermodynamique":{ Bleu: 0, Jaune: 0, Violet: 0 },
     "Fenêtres/menuiseries":      { Bleu: 0, Jaune: 0, Violet: 0 }
   },
+  // CEE — barème I2M ENERGY (délégataire), 15/12/2026. Profils : tm = très modestes, m = modestes, autres = classique et intermédiaires (hors PAC air/eau).
+  // Isolation en €/m² ; biomasse en € forfaitaires (maison, remplacement d'une chaudière fossile). Fenêtres et chauffe-eau thermodynamique : ordres de grandeur non couverts par le barème I2M.
   cee: {
-    "Isolation combles/toiture": { H1: 8, H2: 6, H3: 4 },
-    "Isolation murs":            { H1: 12, H2: 9, H3: 6 },
-    "PAC air/eau":               { H1: 0, H2: 0, H3: 0 },   // géré par ceePacAirEau
-    "PAC air/air":               { H1: 1200, H2: 900, H3: 600 },
-    "Chaudière biomasse":        { H1: 2500, H2: 2000, H3: 1500 },
-    "Chauffe-eau thermodynamique":{ H1: 600, H2: 450, H3: 300 },
-    "Fenêtres/menuiseries":      { H1: 40, H2: 30, H3: 20 }
+    "Isolation combles/toiture": { tm:{H1:18.70,H2:15.40,H3:10.12}, m:{H1:18.70,H2:15.40,H3:10.12}, autres:{H1:11.05,H2:9.10,H3:5.98} },
+    "Isolation murs":            { tm:{H1:17.60,H2:14.30,H3:9.68},  m:{H1:17.60,H2:14.30,H3:9.68},  autres:{H1:10.40,H2:8.45,H3:5.72} },
+    "Isolation plancher bas":    { tm:{H1:12.10,H2:9.79,H3:6.49},   m:{H1:12.10,H2:9.79,H3:6.49},   autres:{H1:7.15,H2:5.79,H3:3.84} },
+    "Chaudière biomasse":        { tm:{H1:2271.50,H2:1859.00,H3:1446.50}, m:{H1:1362.90,H2:1115.40,H3:867.90}, autres:{H1:1342.25,H2:1098.50,H3:854.75} },
+    "Chauffe-eau thermodynamique":{ tm:{H1:600,H2:450,H3:300}, m:{H1:600,H2:450,H3:300}, autres:{H1:600,H2:450,H3:300} },
+    "Fenêtres/menuiseries":      { tm:{H1:40,H2:30,H3:20},      m:{H1:40,H2:30,H3:20},      autres:{H1:40,H2:30,H3:20} }
   },
-  // PAC air/eau (BAR-TH-171) : le Coup de Pouce Chauffage est un coefficient x5 appliqué à la prime CEE,
+  // PAC air/eau (BAR-TH-171), devis signés à partir du 11/12/2026 (arrêté du 8/12/2026). Lignes : [très modestes, modestes, intermédiaires, classique].
+  // Par zone > logement (apt/mai) > ETAS (e1 = 111-140 %, e2 = >= 140 %) > tranche de surface (apt : <35, 35-60, >=60 ; maison : <70, 70-90, >=90).
+  ceePacAirEauI2M: {
+    H1:{ apt:{ e1:[[5545.10,4902.26,5434.65,949.65],[6187.94,5287.96,5814.51,1329.51],[7152.20,5866.52,6384.30,1899.30]],
+                e2:[[5881.70,5104.22,5633.55,1148.55],[6659.18,5570.71,6092.97,1607.97],[7825.40,6270.44,6782.10,2297.10]] },
+         mai:{ e1:[[6937.70,5737.82,6257.55,1772.55],[8137.58,6457.75,6966.57,2481.57],[8800.00,7537.64,8030.10,3545.10]],
+                e2:[[7541.60,6100.16,6614.40,2129.40],[8800.00,6965.02,7466.16,2981.16],[8800.00,8262.32,8743.80,4258.80]] } },
+    H2:{ apt:{ e1:[[5277.25,4741.55,5276.38,791.38],[5812.95,5062.97,5592.93,1107.93],[6616.50,5545.10,6067.75,1582.75]],
+                e2:[[5557.75,4909.85,5442.13,957.13],[6205.65,5298.59,5824.98,1339.98],[7177.50,5881.70,6399.25,1914.25]] },
+         mai:{ e1:[[6437.75,5437.85,5962.13,1477.13],[7437.65,6037.79,6552.98,2067.98],[8800.00,6937.70,7439.25,2954.25]],
+                e2:[[6941.00,5739.80,6259.50,1774.50],[8142.20,6460.52,6969.30,2484.30],[8800.00,7541.60,8034.00,3549.00]] } },
+    H3:{ apt:{ e1:[[4875.48,4500.49,5038.96,553.96],[5250.47,4725.48,5260.55,775.55],[5812.95,5062.97,5592.93,1107.93]],
+                e2:[[5071.83,4618.30,5154.99,669.99],[5525.36,4890.41,5422.98,937.98],[6205.65,5298.59,5824.98,1339.98]] },
+         mai:{ e1:[[5687.83,4987.90,5518.99,1033.99],[6387.76,5407.85,5932.58,1447.58],[7437.65,6037.79,6552.98,2067.98]],
+                e2:[[6040.10,5199.26,5727.15,1242.15],[6880.94,5703.76,6224.01,1739.01],[8142.20,6460.52,6969.30,2484.30]] } }
+  },
+  // PAC air/air (BAR-TH-129), opérations engagées à partir du 16/11/2026. Par zone > type (apt : SCOP >= 3,9 ; m39 : maison SCOP 3,9 à 4,3 ; m43 : maison SCOP >= 4,3) > profil (pre = très modestes ET modestes, aut = classique et intermédiaires) > 7 tranches de surface chauffée (<35, 35-60, 60-70, 70-90, 90-110, 110-130, >130 m²).
+  ceePacAirAir: {
+    H1:{ apt:{pre:[117.15,164.01,234.30,281.16,351.45,445.17,585.75], aut:[69.23,96.92,138.45,166.14,207.68,263.06,346.13]},
+         m39:{pre:[257.07,428.45,514.14,599.83,856.90,942.59,1371.04], aut:[151.91,253.18,303.81,354.45,506.35,556.99,810.16]},
+         m43:{pre:[264.66,441.10,529.32,617.54,882.20,970.42,1411.52], aut:[156.39,260.65,312.78,364.91,521.30,573.43,834.08]} },
+    H2:{ apt:{pre:[95.70,133.98,191.40,229.68,287.10,363.66,478.50], aut:[56.55,79.17,113.10,135.72,169.65,214.89,282.75]},
+         m39:{pre:[210.21,350.35,420.42,490.49,700.70,770.77,1121.12], aut:[124.22,207.03,248.43,289.84,414.05,455.46,662.48]},
+         m43:{pre:[216.48,360.80,432.96,505.12,721.60,793.76,1154.56], aut:[127.92,213.20,255.84,298.48,426.40,469.04,682.24]} },
+    H3:{ apt:{pre:[63.80,89.32,127.60,153.12,191.40,242.44,319.00], aut:[37.70,52.78,75.40,90.48,113.10,143.26,188.50]},
+         m39:{pre:[140.25,233.75,280.50,327.25,467.50,514.25,748.00], aut:[82.88,138.13,165.75,193.38,276.25,303.88,442.00]},
+         m43:{pre:[144.21,240.35,288.42,336.49,480.70,528.77,769.12], aut:[85.22,142.03,170.43,198.84,284.05,312.46,454.48]} }
+  },
+  // ANCIEN MODÈLE PAC air/eau (dossier MaPrimeRénov' déposé avant le 01/01/2027, ou hors Coup de pouce) : le Coup de Pouce Chauffage est un coefficient x5 appliqué à la prime CEE,
   // il REMPLACE la prime de base (il ne s'y ajoute pas). Deux profils CEE : précarité (Bleu+Jaune) / autres (Violet+Rose).
   // Valeurs indicatives (maison >= 90 m², ETAS >= 140 %), recalées sur Selectra (17/06/2026) : H2 = milieu de fourchette, H1/H3 par ratio de zone. À recaler sur devis obligé.
   ceePacAirEau: {
@@ -641,7 +722,7 @@ const DEFAULT_CONFIG = {
     autres:    { seul: {H1:1050, H2:840,  H3:655},  coupDePouce: {H1:5250, H2:4200, H3:3275} }
   },
   fourchettePct: 20,
-  version: 3,
+  version: 4,
   // Rénovation d'ampleur (parcours accompagné) — plafonds de dépenses HT par gain de classes DPE
   ampleurPlafonds: { "2": 30000, "3": 40000 },
   // Taux de prise en charge (% du montant HT retenu), par catégorie et par gain de classes — À VÉRIFIER, sources divergentes
@@ -655,7 +736,7 @@ const DEFAULT_CONFIG = {
   ampleurTauxEcretement: { Bleu: 100, Jaune: 90, Violet: 70, Rose: 40 }
 };
 
-const GESTES_SURFACIQUES = ["Isolation combles/toiture","Isolation murs","Fenêtres/menuiseries"];
+const GESTES_SURFACIQUES = ["Isolation combles/toiture","Isolation murs","Isolation plancher bas","Fenêtres/menuiseries"];
 const CATS_MPR = ['Bleu','Jaune','Violet'];
 const ZONES = ['H1','H2','H3'];
 
@@ -695,16 +776,19 @@ async function loadAll(){
     config = c ? JSON.parse(c.value) : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
   }catch(e){ config = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
   // Migration : anciens barèmes enregistrés (CEE PAC + bonus additif erroné) -> nouveau modèle
-  if(config.version !== DEFAULT_CONFIG.version || !config.ceePacAirEau){
+  if(config.version !== DEFAULT_CONFIG.version || !config.ceePacAirEau || !config.ceePacAirEauI2M){
     config.ceePacAirEau = JSON.parse(JSON.stringify(DEFAULT_CONFIG.ceePacAirEau));
-    config.cee["PAC air/eau"] = {...DEFAULT_CONFIG.cee["PAC air/eau"]};
+    config.cee = JSON.parse(JSON.stringify(DEFAULT_CONFIG.cee));
+    config.ceePacAirEauI2M = JSON.parse(JSON.stringify(DEFAULT_CONFIG.ceePacAirEauI2M));
+    config.ceePacAirAir = JSON.parse(JSON.stringify(DEFAULT_CONFIG.ceePacAirAir));
+    config.seuilsIdf = JSON.parse(JSON.stringify(DEFAULT_CONFIG.seuilsIdf));
     config.fourchettePct = DEFAULT_CONFIG.fourchettePct;
     delete config.bonusCoupDePouce;
   }
   if(config.version !== DEFAULT_CONFIG.version){
     // Réforme du 01/09/2026 : gestes sortis du parcours par geste
     config.mprEligibleParGeste = {...DEFAULT_CONFIG.mprEligibleParGeste};
-    GESTES.forEach(g=>{ if(!config.mprEligibleParGeste[g]) config.mpr[g] = {Bleu:0, Jaune:0, Violet:0}; });
+    GESTES.forEach(g=>{ if(!config.mpr[g] || !config.mprEligibleParGeste[g]) config.mpr[g] = {Bleu:0, Jaune:0, Violet:0}; });
     config.version = DEFAULT_CONFIG.version;
   }
 
@@ -729,9 +813,9 @@ function toggleParcours(){
   document.getElementById('blocAmpleur').style.display = parcours === 'ampleur' ? 'block' : 'none';
 }
 
-function categorieRevenu(revenu, personnes){
+function categorieRevenu(revenu, personnes, idf){
   const seuilFor = (cat)=>{
-    const t = config.seuils[cat];
+    const t = (idf && config.seuilsIdf ? config.seuilsIdf : config.seuils)[cat];
     if(personnes <= 5) return t[personnes] ?? t[5];
     return t[5] + (personnes - 5) * t.supp;
   };
@@ -757,7 +841,8 @@ function calculerAmpleur(){
   const montantHT = parseFloat(document.getElementById('ampleurMontantHT').value) || 0;
   const montantTTC = parseFloat(document.getElementById('ampleurMontantTTC').value) || montantHT;
 
-  const cat = categorieRevenu(revenu, personnes);
+  const idf = document.getElementById('simIdf').checked;
+  const cat = categorieRevenu(revenu, personnes, idf);
   const eligibleDPE = dpe !== 'D';
   const eligibleGestes = gestesIsolation >= 2;
   const eligible = eligibleDPE && eligibleGestes;
@@ -799,6 +884,11 @@ function calculerGeste(){
   const gestesSelected = Array.from(document.querySelectorAll('.gesteCheck:checked')).map(c=>c.value);
   const chaudiereFossile = document.getElementById('simChaudiereFossile').checked;
   const coupDePouce = document.getElementById('simCoupDePouce').checked;
+  const logement = document.getElementById('simLogement').value;
+  const surface = parseFloat(document.getElementById('simSurface').value) || 100;
+  const etas = document.getElementById('simEtas').value;
+  const scop = document.getElementById('simScop').value;
+  const mprDepose = document.getElementById('simMprDepose').checked;
 
   setRailZone(zone);
 
@@ -807,7 +897,8 @@ function calculerGeste(){
     return;
   }
 
-  const cat = categorieRevenu(revenu, personnes);
+  const idf = document.getElementById('simIdf').checked;
+  const cat = categorieRevenu(revenu, personnes, idf);
   let totalFlat = 0;
   let notes = [];
   let lines = '';
@@ -817,25 +908,43 @@ function calculerGeste(){
     const eligibleMPR = cat !== 'Rose' && config.mprEligibleParGeste[geste];
     const mprUnit = eligibleMPR ? config.mpr[geste][cat] : 0;
     const isPacEau = geste === 'PAC air/eau';
+    const isPacAir = geste === 'PAC air/air';
     const profilCee = (cat === 'Bleu' || cat === 'Jaune') ? 'precarite' : 'autres';
     const eligibleCDP = isPacEau && chaudiereFossile && coupDePouce;
+    const nouveauBonus = eligibleCDP && !mprDepose;
+    const profKey = cat === 'Bleu' ? 'tm' : (cat === 'Jaune' ? 'm' : 'autres');
+    let mprEff = mprUnit;
     let ceeUnit;
-    if(isPacEau){
+    let detailCee = '';
+    if(nouveauBonus){
+      // Barème I2M : la prime CEE prend le relais de MaPrimeRénov' pour la PAC air/eau
+      const sb = logement === 'apt' ? (surface < 35 ? 0 : surface < 60 ? 1 : 2) : (surface < 70 ? 0 : surface < 90 ? 1 : 2);
+      const ligne = config.ceePacAirEauI2M[zone][logement][etas][sb];
+      ceeUnit = ligne[{Bleu:0,Jaune:1,Violet:2,Rose:3}[cat]];
+      mprEff = 0;
+      detailCee = ' (Coup de pouce, barème I2M — la prime CEE remplace MaPrimeRénov\' pour cette PAC)';
+    } else if(isPacEau){
       ceeUnit = config.ceePacAirEau[profilCee][eligibleCDP ? 'coupDePouce' : 'seul'][zone];
+    } else if(isPacAir){
+      const type = logement === 'apt' ? 'apt' : scop;
+      const sb = surface < 35 ? 0 : surface < 60 ? 1 : surface < 70 ? 2 : surface < 90 ? 3 : surface < 110 ? 4 : surface < 130 ? 5 : 6;
+      ceeUnit = config.ceePacAirAir[zone][type][(cat === 'Bleu' || cat === 'Jaune') ? 'pre' : 'aut'][sb];
     } else {
-      ceeUnit = config.cee[geste][zone];
+      ceeUnit = config.cee[geste][profKey][zone];
     }
-    const sousTotal = mprUnit + ceeUnit;
+    ceeUnit = Math.round(ceeUnit*100)/100;
+    const sousTotal = mprEff + ceeUnit;
     const fp = (config.fourchettePct || 0) / 100;
-    const fourchette = isPacEau && fp
+    const fourchette = isPacEau && !nouveauBonus && fp
       ? ` (CEE ${(Math.round(ceeUnit*(1-fp)/10)*10).toLocaleString('fr-FR')} à ${(Math.round(ceeUnit*(1+fp)/10)*10).toLocaleString('fr-FR')} € selon obligé, surface, ETAS)`
       : '';
+    const fmt = (v)=>v.toLocaleString('fr-FR',{maximumFractionDigits:2});
 
     if(!unite) totalFlat += sousTotal;
 
     lines += `
-      <div class="line" style="border-bottom:none;padding-bottom:0;"><span style="font-weight:600;">${geste}</span><span class="val">${sousTotal.toLocaleString('fr-FR')} €${unite}</span></div>
-      <div class="line" style="font-size:11.5px;color:var(--paper-dim);padding-top:2px;"><span>MPR ${mprUnit.toLocaleString('fr-FR')}€ + CEE ${ceeUnit.toLocaleString('fr-FR')}€${eligibleCDP ? ' (Coup de Pouce ×5 inclus, non additionnel)' : ''}${fourchette}</span><span></span></div>
+      <div class="line" style="border-bottom:none;padding-bottom:0;"><span style="font-weight:600;">${geste}</span><span class="val">${fmt(sousTotal)} €${unite}</span></div>
+      <div class="line" style="font-size:11.5px;color:var(--paper-dim);padding-top:2px;"><span>MPR ${mprEff.toLocaleString('fr-FR')}€ + CEE ${fmt(ceeUnit)}€${nouveauBonus ? detailCee : (eligibleCDP ? ' (Coup de Pouce ×5 inclus, non additionnel)' : '')}${fourchette}</span><span></span></div>
     `;
 
     if(cat === 'Rose'){
@@ -843,13 +952,23 @@ function calculerGeste(){
     } else if(!config.mprEligibleParGeste[geste]){
       notes.push(`${geste} : exclu du parcours par geste MaPrimeRénov' (depuis 01/01/2026 pour murs/biomasse/PAC air-air, depuis 01/09/2026 pour combles, fenêtres et chauffe-eau thermodynamique — décret 2026-822). Seule la rénovation d'ampleur ouvre droit à une aide MPR ; le CEE reste cumulable. Dossiers déposés avant le 01/09/2026 : anciennes règles.`);
     }
-    if(isPacEau && !chaudiereFossile){
+    if(nouveauBonus){
+      notes.push(`${geste} : barème Coup de pouce du 11/12/2026 (arrêté du 8/12/2026) — devis signé à partir du 11/12/2026, remplacement d'une chaudière charbon/fioul/gaz, résidence principale, aucun dossier MaPrimeRénov' déposé avant le 01/01/2027 (sauf refus Anah). Volume plafonné à 800 MWhc pour les très modestes et modestes. Contrôle COFRAC systématique : 125 € HT à la charge de l'installateur, sans effet sur la prime. Primes indicatives d'un délégataire (I2M ENERGY), non contractuelles.`);
+    } else if(isPacEau && !chaudiereFossile){
       notes.push(`${geste} : Coup de Pouce non applicable, réservé au remplacement d'une chaudière fossile (CEE seul affiché).`);
     } else if(isPacEau && chaudiereFossile && !coupDePouce){
       notes.push(`${geste} : coche "PAC sur liste agréée" pour appliquer le Coup de Pouce (CEE seul affiché).`);
+    } else if(isPacEau && mprDepose){
+      notes.push(`${geste} : dossier MaPrimeRénov' déposé avant le 01/01/2027 → le nouveau bonus CEE de décembre 2026 ne s'applique pas (ancien modèle, estimation indicative).`);
     }
-    if(geste === 'PAC air/air'){
-      notes.push(`${geste} : pas de Coup de Pouce Chauffage pour la PAC air/air.`);
+    if(isPacAir){
+      notes.push(`${geste} : barème I2M BAR-TH-129 — logement de plus de 2 ans, PAC air/air ≤ 12 kW, SCOP ≥ 3,9, surface chauffée uniquement par la PAC ; très modestes et modestes au même tarif (opérations engagées depuis le 16/11/2026). Pas de Coup de Pouce Chauffage.`);
+    }
+    if(geste === 'Chaudière biomasse'){
+      notes.push(`${geste} : maison individuelle existante, remplacement d'une chaudière fioul/gaz/charbon, ETAS ≥ 77 % (≤ 20 kW) ou ≥ 79 %, ≤ 70 kW, pose RGE. Coup de pouce inclus (×5 très modestes, ×3 modestes, ×5 autres).`);
+    }
+    if(['Isolation combles/toiture','Isolation murs','Isolation plancher bas'].includes(geste) && cat === 'Violet'){
+      notes.push(`${geste} : la catégorie « intermédiaires » n'a un tarif propre que pour la PAC air/eau ; ici tarif classique.`);
     }
   });
 
@@ -865,7 +984,7 @@ function calculerGeste(){
     <button class="ghost" data-pro hidden style="margin-top:12px;" onclick="enregistrerSimulation('${cat}', ${totalFlat})">Enregistrer dans l'historique</button>
   `;
 
-  window._lastSim = {nom, zone, dept, personnes, revenu, parcours:'geste', geste: gestesSelected.join(', '), chaudiereFossile, coupDePouce, cat, total: totalFlat, unite:''};
+  window._lastSim = {nom, zone, dept, personnes, revenu, parcours:'geste', geste: gestesSelected.join(', '), chaudiereFossile, coupDePouce, logement, surface, etas, scop, mprDepose, idf, cat, total: totalFlat, unite:''};
 }
 
 function setRailZone(zone){
@@ -905,6 +1024,7 @@ function rechargerSimulation(i){
   document.getElementById('simNom').value = h.nom;
   document.getElementById('simPersonnes').value = h.personnes;
   document.getElementById('simRevenu').value = h.revenu;
+  document.getElementById('simIdf').checked = !!h.idf;
   document.getElementById('simParcours').value = h.parcours || 'geste';
   toggleParcours();
 
@@ -921,6 +1041,11 @@ function rechargerSimulation(i){
     document.querySelectorAll('.gesteCheck').forEach(c=>{ c.checked = selected.includes(c.value); });
     document.getElementById('simChaudiereFossile').checked = h.chaudiereFossile;
     document.getElementById('simCoupDePouce').checked = h.coupDePouce;
+    if(h.logement) document.getElementById('simLogement').value = h.logement;
+    if(h.surface) document.getElementById('simSurface').value = h.surface;
+    if(h.etas) document.getElementById('simEtas').value = h.etas;
+    if(h.scop) document.getElementById('simScop').value = h.scop;
+    document.getElementById('simMprDepose').checked = !!h.mprDepose;
   }
   switchPanel('simulation');
   calculer();
@@ -976,14 +1101,15 @@ function renderProduits(){
 
 // --- BAREME ---
 function renderBareme(){
-  const seuilsBody = document.getElementById('seuilsBody');
-  seuilsBody.innerHTML = Object.keys(config.seuils).map(cat=>`
+  const seuilRows = (key)=>Object.keys(config[key]).map(cat=>`
     <tr>
       <td class="txt"><span class="cat-pill cat-${cat}">${cat}</span></td>
-      ${[1,2,3,4,5].map(n=>`<td><input class="table-input" type="number" data-seuil="${cat}" data-field="${n}" value="${config.seuils[cat][n]}"></td>`).join('')}
-      <td><input class="table-input" type="number" data-seuil="${cat}" data-field="supp" value="${config.seuils[cat].supp}"></td>
+      ${[1,2,3,4,5].map(n=>`<td><input class="table-input" type="number" data-seuil="${cat}" data-set="${key}" data-field="${n}" value="${config[key][cat][n]}"></td>`).join('')}
+      <td><input class="table-input" type="number" data-seuil="${cat}" data-set="${key}" data-field="supp" value="${config[key][cat].supp}"></td>
     </tr>
   `).join('');
+  document.getElementById('seuilsBody').innerHTML = seuilRows('seuils');
+  document.getElementById('seuilsIdfBody').innerHTML = seuilRows('seuilsIdf');
 
   document.getElementById('mprBody').innerHTML = GESTES.map(g=>`
     <tr>
@@ -992,12 +1118,31 @@ function renderBareme(){
     </tr>
   `).join('');
 
-  document.getElementById('ceeBody').innerHTML = GESTES.filter(g=>g!=='PAC air/eau').map(g=>`
+  const PROFS = {tm:'très modestes', m:'modestes', autres:'classique / intermédiaires'};
+  const GCEE = Object.keys(config.cee);
+  document.getElementById('ceeBody').innerHTML = GCEE.flatMap(g=>['tm','m','autres'].map(pr=>`
     <tr>
-      <td class="txt">${g}</td>
-      ${ZONES.map(z=>`<td><input class="table-input" type="number" data-cee="${g}" data-zone="${z}" value="${config.cee[g][z]}"></td>`).join('')}
-    </tr>
-  `).join('');
+      <td class="txt">${g} · ${PROFS[pr]}</td>
+      ${ZONES.map(z=>`<td><input class="table-input" type="number" step="0.01" data-cee="${g}" data-prof="${pr}" data-zone="${z}" value="${config.cee[g][pr][z]}"></td>`).join('')}
+    </tr>`)).join('');
+
+  const ZL = {apt:'Appartement', mai:'Maison'};
+  const SL = {apt:['< 35 m²','35 à 60 m²','≥ 60 m²'], mai:['< 70 m²','70 à 90 m²','≥ 90 m²']};
+  const EL = {e1:'ETAS 111-140 %', e2:'ETAS ≥ 140 %'};
+  document.getElementById('ceePacI2mBody').innerHTML = ZONES.flatMap(z=>['apt','mai'].flatMap(lg=>['e1','e2'].flatMap(e=>[0,1,2].map(sb=>`
+    <tr>
+      <td class="txt">${z} · ${ZL[lg]} · ${EL[e]} · ${SL[lg][sb]}</td>
+      ${[0,1,2,3].map(c=>`<td><input class="table-input" type="number" step="0.01" data-path="ceePacAirEauI2M.${z}.${lg}.${e}.${sb}.${c}" value="${config.ceePacAirEauI2M[z][lg][e][sb][c]}"></td>`).join('')}
+    </tr>`)))).join('');
+
+  const AL = {apt:'Appartement (SCOP ≥ 3,9)', m39:'Maison SCOP 3,9 à 4,3', m43:'Maison SCOP ≥ 4,3'};
+  const AS = ['< 35 m²','35 à 60 m²','60 à 70 m²','70 à 90 m²','90 à 110 m²','110 à 130 m²','> 130 m²'];
+  document.getElementById('ceePacAirBody').innerHTML = ZONES.flatMap(z=>['apt','m39','m43'].flatMap(t=>AS.map((lab,sb)=>`
+    <tr>
+      <td class="txt">${z} · ${AL[t]} · ${lab}</td>
+      <td><input class="table-input" type="number" step="0.01" data-path="ceePacAirAir.${z}.${t}.pre.${sb}" value="${config.ceePacAirAir[z][t].pre[sb]}"></td>
+      <td><input class="table-input" type="number" step="0.01" data-path="ceePacAirAir.${z}.${t}.aut.${sb}" value="${config.ceePacAirAir[z][t].aut[sb]}"></td>
+    </tr>`))).join('');
 
   const LIBS = {precarite:'Précarité (Bleu/Jaune)', autres:'Autres (Violet/Rose)'};
   const MODES = {seul:'CEE seul (sans Coup de Pouce)', coupDePouce:'CEE + Coup de Pouce (remplace chaudière fossile)'};
@@ -1033,13 +1178,19 @@ function renderBareme(){
 
 async function sauvegarderBareme(){
   document.querySelectorAll('[data-seuil]').forEach(inp=>{
-    config.seuils[inp.dataset.seuil][inp.dataset.field] = parseFloat(inp.value) || 0;
+    config[inp.dataset.set || 'seuils'][inp.dataset.seuil][inp.dataset.field] = parseFloat(inp.value) || 0;
+  });
+  document.querySelectorAll('[data-path]').forEach(inp=>{
+    const keys = inp.dataset.path.split('.');
+    let o = config;
+    for(let k=0;k<keys.length-1;k++) o = o[keys[k]];
+    o[keys[keys.length-1]] = parseFloat(inp.value) || 0;
   });
   document.querySelectorAll('[data-mpr]').forEach(inp=>{
     config.mpr[inp.dataset.mpr][inp.dataset.cat] = parseFloat(inp.value) || 0;
   });
   document.querySelectorAll('[data-cee]').forEach(inp=>{
-    config.cee[inp.dataset.cee][inp.dataset.zone] = parseFloat(inp.value) || 0;
+    config.cee[inp.dataset.cee][inp.dataset.prof][inp.dataset.zone] = parseFloat(inp.value) || 0;
   });
   document.querySelectorAll('[data-ceepac]').forEach(inp=>{
     config.ceePacAirEau[inp.dataset.ceepac][inp.dataset.mode][inp.dataset.zone] = parseFloat(inp.value) || 0;
