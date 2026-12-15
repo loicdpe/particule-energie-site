@@ -50,3 +50,6 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Canicule et logement : ce qui va changer d'ici 10 ans](https://particule-energie.fr/blog/canicule-logement-2026.html)
 - [CEE 2026 : Coup de pouce Chauffage](https://particule-energie.fr/blog/cee-2026.html)
 - [Audit énergétique obligatoire 2026 en Isère](https://particule-energie.fr/blog/audit-energetique-2026.html)
+- [Ma pompe à chaleur ne chauffe pas assez ou consomme trop : que vérifier ?](https://particule-energie.fr/guide-pratique/pac-ne-chauffe-pas-ou-consomme-trop.html)
+- [Loi d'eau de la pompe à chaleur : comprendre et régler la courbe de chauffe](https://particule-energie.fr/guide-pratique/regler-loi-d-eau-pompe-a-chaleur.html)
+- [Audit énergétique de bâtiment public en Isère : communes, écoles, immeubles collectifs](https://particule-energie.fr/audit-energetique-batiments-publics-isere.html)
