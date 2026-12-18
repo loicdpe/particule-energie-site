@@ -26,6 +26,8 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Déshumidificateur : lequel choisir et quand l'utiliser ?](https://particule-energie.fr/guide-pratique/deshumidificateur-choisir-utiliser.html)
 - [Fuites d'air : comment les repérer et les réduire soi-même](https://particule-energie.fr/guide-pratique/fuites-air-reperer-reduire.html)
 - [Thermomètre ou thermostat connecté : mieux piloter son chauffage](https://particule-energie.fr/guide-pratique/thermometre-thermostat-connecte-piloter-chauffage.html)
+- [Thermomètre à sonde : mesurer la température de départ de son chauffage](https://particule-energie.fr/guide-pratique/thermometre-sonde-temperature-depart-chauffage.html)
+- [Caméra thermique : repérer les déperditions de chaleur chez soi](https://particule-energie.fr/guide-pratique/camera-thermique-reperer-deperditions.html)
 - [Domotique et suivi à distance de sa consommation : par où commencer ?](https://particule-energie.fr/guide-pratique/domotique-suivi-consommation-distance.html)
 
 ## Articles
