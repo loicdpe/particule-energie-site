@@ -30,6 +30,7 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Thermomètre à sonde : mesurer la température de départ de son chauffage](https://particule-energie.fr/guide-pratique/thermometre-sonde-temperature-depart-chauffage.html)
 - [Caméra thermique : repérer les déperditions de chaleur chez soi](https://particule-energie.fr/guide-pratique/camera-thermique-reperer-deperditions.html)
 - [Domotique et suivi à distance de sa consommation : par où commencer ?](https://particule-energie.fr/guide-pratique/domotique-suivi-consommation-distance.html)
+- [Caméra endoscopique : inspecter combles, gaines et cloisons sans démolir](https://particule-energie.fr/guide-pratique/camera-endoscopique-inspecter-combles-gaines.html)
 
 ## Articles
 - [Pompe à chaleur : ce qui change pour la prime CEE depuis le 11 décembre 2026](https://particule-energie.fr/blog/coup-de-pouce-pompe-a-chaleur-11-decembre-2026.html): arrêté du 8 décembre 2026, nouveau barème Coup de pouce chauffage par catégorie de revenus, dates, piège MaPrimeRénov'
