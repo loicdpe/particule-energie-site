@@ -33,6 +33,8 @@ Contact : contact@particule-energie.fr · 06 32 87 05 22
 - [Caméra endoscopique : inspecter combles, gaines et cloisons sans démolir](https://particule-energie.fr/guide-pratique/camera-endoscopique-inspecter-combles-gaines.html)
 
 ## Articles
+- [Prix du gaz au 1er janvier 2027](https://particule-energie.fr/blog/prix-gaz-janvier-2027-hausse-isere.html): prix repère CRE à 214,37 €/MWh (+3,9 %, plus de 50 % en un an), impact pour une maison chauffée au gaz en Isère, gestes immédiats et solutions (isolation, pompe à chaleur, prime CEE)
+- [DPE 2027 : coefficient de l'électricité à 1,7](https://particule-energie.fr/blog/dpe-2027-coefficient-electricite-1-7.html): qui change de classe au 1er janvier 2027, attestation gratuite de nouvelle étiquette sur l'Observatoire DPE-Audit de l'ADEME, échéance de location des logements F en 2028
 - [Prime CEE pompe à chaleur 2027 : deux maisons, deux revenus](https://particule-energie.fr/blog/prime-cee-pompe-a-chaleur-2027-exemples.html): montants 2027 pour une famille modeste, intermédiaire et aux revenus élevés (Isère, maison de 120 m²), comparaison avec l'ancien cumul MaPrimeRénov' + CEE, trois dossiers réels anonymisés
 - [Pompe à chaleur : ce qui change pour la prime CEE depuis le 11 décembre 2026](https://particule-energie.fr/blog/coup-de-pouce-pompe-a-chaleur-11-decembre-2026.html): arrêté du 8 décembre 2026, nouveau barème Coup de pouce chauffage par catégorie de revenus, dates, piège MaPrimeRénov'
 - [Contrôle CEE pompe à chaleur 2027 : un contrôleur va venir chez vous](https://particule-energie.fr/blog/controles-cee-pompe-a-chaleur-2027.html)
